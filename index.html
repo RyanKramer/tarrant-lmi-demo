@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarrant County Labor Market Intelligence — Demo Dashboard by DynamicDuo LLC</title>
+<meta name="description" content="Interactive demonstration of a public labor market information and economic data dashboard for Tarrant County, Texas. Prepared by DynamicDuo LLC for WSTC RFP 27-004. Sample data.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23123A73'/%3E%3Cpath d='M6 24V14h4v10zm8 0V8h4v16zm8 0v-6h4v6z' fill='%23E0A24A'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="demo-banner" role="note" aria-label="Demonstration notice">
+  <span class="demo-pill">DEMO</span>
+  <span>Interactive demonstration prepared by <strong>DynamicDuo LLC</strong> for Workforce Solutions for Tarrant County, <strong>RFP 27-004</strong>. Occupation titles, SOC codes, clusters and WSTC-published projections come from WSTC’s proposed 2025–2035 Target Occupations List; <strong>all other figures are illustrative sample data</strong>.</span>
+</div>
+
+<header class="masthead" role="banner">
+  <div class="wrap masthead-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="1" y="1" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 36V24h6v12zm11 0V12h6v24zm11 0V19h6v17z" fill="currentColor"/><path d="M8 38h32" stroke="#B8702F" stroke-width="2.5"/></svg>
+      <div>
+        <p class="brand-kicker">Tarrant County · Texas <span aria-hidden="true">—</span> Economic Intelligence</p>
+        <p class="brand-title">Labor Market <em>&amp;</em> Economic Data Dashboard</p>
+        <p class="brand-sub">A public resource for job seekers, employers, educators and policymakers · Concept for Workforce Solutions for Tarrant County</p>
+      </div>
+    </div>
+    <div class="a11y" role="group" aria-label="Display and accessibility options">
+      <button type="button" id="btn-contrast" class="a11y-btn" aria-pressed="false">High contrast: Off</button>
+      <button type="button" id="btn-text" class="a11y-btn" aria-pressed="false">Larger text: Off</button>
+    </div>
+  </div>
+  <nav class="tabs-nav" aria-label="Dashboard sections">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Dashboard sections">
+        <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0"><span class="tab-num" aria-hidden="true">01</span> Economic Overview</button>
+        <button role="tab" id="tab-industries" aria-controls="panel-industries" aria-selected="false" tabindex="-1"><span class="tab-num" aria-hidden="true">02</span> Industries</button>
+        <button role="tab" id="tab-occupations" aria-controls="panel-occupations" aria-selected="false" tabindex="-1"><span class="tab-num" aria-hidden="true">03</span> Target Occupations</button>
+        <button role="tab" id="tab-pathways" aria-controls="panel-pathways" aria-selected="false" tabindex="-1"><span class="tab-num" aria-hidden="true">04</span> Career Pathways</button>
+        <button role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1"><span class="tab-num" aria-hidden="true">05</span> Data &amp; Methods</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Section 01 · Economic Overview</p>
+        <h1>How is Tarrant County’s labor market doing?</h1>
+        <p class="lede">Headline indicators for Tarrant County, with month-over-month and year-over-year change and comparisons to the Dallas–Fort Worth metro, Texas and the nation.</p>
+      </div>
+      <div class="export" role="group" aria-label="Export Economic Overview data">
+        <button type="button" class="btn" data-export="csv" data-view="overview">Export CSV</button>
+        <button type="button" class="btn" data-export="print" data-view="overview">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <form class="filters" id="filters-overview" aria-label="Economic Overview filters">
+      <div class="field">
+        <label for="ov-geo">Geography</label>
+        <select id="ov-geo">
+          <option value="county">Tarrant County</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ov-city">City (optional view)</label>
+        <select id="ov-city"></select>
+      </div>
+      <div class="field">
+        <label for="ov-zip">ZIP code (optional view)</label>
+        <select id="ov-zip"><option value="">All ZIP codes</option></select>
+      </div>
+      <div class="field">
+        <label for="ov-range">Time period</label>
+        <select id="ov-range">
+          <option value="12">Last 12 months</option>
+          <option value="36">Last 3 years</option>
+          <option value="999" selected>Full history (since 2021)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ov-compare">Compare with</label>
+        <select id="ov-compare">
+          <option value="all" selected>DFW metro, Texas &amp; U.S.</option>
+          <option value="dfw">Dallas–Fort Worth MSA</option>
+          <option value="tx">Texas</option>
+          <option value="us">United States</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-ghost" id="ov-reset">Reset filters</button>
+    </form>
+    <p class="filter-note" id="ov-geo-note">Sub-county views are optional (Q&amp;A 3). City and ZIP figures shown here are illustrative shares for demonstration only.</p>
+
+    <div class="kpis" id="ov-kpis" aria-label="Key economic indicators"></div>
+
+    <div class="grid-2">
+      <figure class="card chart-card">
+        <figcaption>
+          <h2 id="ov-trend-title">Unemployment rate over time</h2>
+          <p class="src" id="ov-trend-src">Source: BLS Local Area Unemployment Statistics (LAUS) · Monthly · Sample data</p>
+        </figcaption>
+        <div class="chart" id="ov-trend" role="img" aria-labelledby="ov-trend-title" aria-describedby="ov-trend-src"></div>
+        <details class="data-alt"><summary>View data table for this chart</summary><div id="ov-trend-table"></div></details>
+      </figure>
+      <figure class="card chart-card">
+        <figcaption>
+          <h2 id="ov-bench-title">Annual unemployment: regional vs. state benchmarks</h2>
+          <p class="src">Source: BLS LAUS · Annual averages · Sample data</p>
+        </figcaption>
+        <div class="chart" id="ov-bench" role="img" aria-labelledby="ov-bench-title"></div>
+        <ul class="legend" id="ov-bench-legend" aria-hidden="true"></ul>
+        <details class="data-alt"><summary>View data table for this chart</summary><div id="ov-bench-table"></div></details>
+      </figure>
+    </div>
+
+    <div class="grid-2">
+      <figure class="card chart-card">
+        <figcaption>
+          <h2 id="ov-ind-title">Employment by major industry</h2>
+          <p class="src">Source: BLS Quarterly Census of Employment and Wages (QCEW) · Sample data</p>
+        </figcaption>
+        <div class="chart" id="ov-ind" role="img" aria-labelledby="ov-ind-title"></div>
+        <details class="data-alt"><summary>View data table for this chart</summary><div id="ov-ind-table"></div></details>
+      </figure>
+      <div class="card">
+        <h2 id="ov-pop-title">Population &amp; labor force participation</h2>
+        <p class="src">Sources: U.S. Census Bureau (population); Census ACS (participation) · Sample data</p>
+        <div class="chart chart-sm" id="ov-pop" role="img" aria-labelledby="ov-pop-title"></div>
+        <details class="data-alt"><summary>View data table for this chart</summary><div id="ov-pop-table"></div></details>
+        <dl class="mini-stats" id="ov-mini"></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRIES ============ -->
+  <section role="tabpanel" id="panel-industries" aria-labelledby="tab-industries" tabindex="0" hidden>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Section 02 · Industry Dashboard</p>
+        <h1>Industries that drive the Tarrant County economy</h1>
+        <p class="lede">Up to 20 industries or sectors selected by WSTC. Explore employment, short-term growth, location quotient, wages and the leading occupations in each industry.</p>
+      </div>
+      <div class="export" role="group" aria-label="Export Industry data">
+        <button type="button" class="btn" data-export="csv" data-view="industries">Export CSV</button>
+        <button type="button" class="btn" data-export="print" data-view="industries">Print / Save PDF</button>
+      </div>
+    </div>
+    <form class="filters" aria-label="Industry filters">
+      <div class="field">
+        <label for="ind-select">Industry / sector</label>
+        <select id="ind-select"></select>
+      </div>
+      <div class="field">
+        <label for="ind-sort">Sort industries by</label>
+        <select id="ind-sort">
+          <option value="emp">Employment</option>
+          <option value="growth">Short-term growth</option>
+          <option value="lq">Location quotient</option>
+          <option value="wage">Average annual wage</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ind-city">City (optional view)</label>
+        <select id="ind-city"></select>
+      </div>
+    </form>
+
+    <div class="kpis" id="ind-kpis" aria-label="Industry indicators"></div>
+
+    <div class="grid-2">
+      <figure class="card chart-card">
+        <figcaption>
+          <h2 id="ind-hist-title">Employment history and short-term outlook</h2>
+          <p class="src" id="ind-hist-src">Sources: BLS QCEW (history); TWC projections for the Tarrant County WDA, labeled · Sample data</p>
+        </figcaption>
+        <div class="chart" id="ind-hist" role="img" aria-labelledby="ind-hist-title"></div>
+        <ul class="legend" aria-hidden="true"><li><span class="sw sw-cobalt"></span>History (sample)</li><li><span class="sw sw-copper dashed"></span>Short-term outlook (sample)</li></ul>
+        <details class="data-alt"><summary>View data table for this chart</summary><div id="ind-hist-table"></div></details>
+      </figure>
+      <figure class="card chart-card">
+        <figcaption>
+          <h2 id="ind-rank-title">Industries ranked</h2>
+          <p class="src" id="ind-rank-src">Select a bar to open that industry · Sample data</p>
+        </figcaption>
+        <div class="chart" id="ind-rank" role="img" aria-labelledby="ind-rank-title"></div>
+        <details class="data-alt"><summary>View data table for this chart</summary><div id="ind-rank-table"></div></details>
+      </figure>
+    </div>
+
+    <div class="card">
+      <h2 id="ind-lead-title">Leading occupations in this industry</h2>
+      <p class="src">Sources: BLS Occupational Employment and Wage Statistics (OEWS) staffing patterns; WSTC Target Occupations List · Sample data</p>
+      <div id="ind-leading" class="leading"></div>
+    </div>
+
+    <div class="card table-card">
+      <h2>All industries</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="All industries table, scrollable">
+        <table id="ind-table" class="data-table">
+          <caption class="sr-only">All industries with employment, growth, location quotient, average wage and job postings (sample data)</caption>
+          <thead><tr><th scope="col">Industry</th><th scope="col">NAICS</th><th scope="col" class="num">Employment</th><th scope="col" class="num">Short-term growth</th><th scope="col" class="num">Location quotient</th><th scope="col" class="num">Avg. annual wage</th><th scope="col" class="num">Job postings (90 days)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OCCUPATIONS ============ -->
+  <section role="tabpanel" id="panel-occupations" aria-labelledby="tab-occupations" tabindex="0" hidden>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Section 03 · Target Occupations List Dashboard</p>
+        <h1>WSTC Target Occupations</h1>
+        <p class="lede">Every occupation on WSTC’s Target Occupations List (up to 140), with wages, openings, projections, living-wage comparison, skills, job postings and local training.</p>
+      </div>
+      <div class="export" role="group" aria-label="Export Target Occupations data">
+        <button type="button" class="btn" data-export="csv" data-view="occupations">Export CSV</button>
+        <button type="button" class="btn" data-export="print" data-view="occupations">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <form class="filters" aria-label="Target occupation filters" onsubmit="return false">
+      <div class="field field-grow">
+        <label for="occ-search">Search by title or SOC code</label>
+        <input type="search" id="occ-search" placeholder="e.g., nurse, 15-1252, electrician" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="occ-cluster">Industry cluster</label>
+        <select id="occ-cluster"><option value="">All clusters</option></select>
+      </div>
+      <div class="field">
+        <label for="occ-soc">SOC major group</label>
+        <select id="occ-soc"><option value="">All SOC groups</option></select>
+      </div>
+      <div class="field">
+        <label for="occ-edu">Typical entry-level education</label>
+        <select id="occ-edu"><option value="">Any education</option></select>
+      </div>
+      <div class="field">
+        <label for="occ-skill">Skill</label>
+        <select id="occ-skill"><option value="">Any skill</option></select>
+      </div>
+      <div class="field">
+        <label for="occ-city">City (optional view)</label>
+        <select id="occ-city"></select>
+      </div>
+      <div class="field">
+        <label for="occ-zip">ZIP code (optional view)</label>
+        <select id="occ-zip"><option value="">All ZIP codes</option></select>
+      </div>
+      <button type="button" class="btn btn-ghost" id="occ-reset">Reset filters</button>
+    </form>
+
+    <div class="occ-layout">
+      <div class="card table-card occ-list">
+        <div class="list-head">
+          <h2 id="occ-count" aria-live="polite">Target occupations</h2>
+          <div class="field field-inline">
+            <label for="occ-sort">Sort</label>
+            <select id="occ-sort">
+              <option value="title">Title (A–Z)</option>
+              <option value="wage">Median wage (high–low)</option>
+              <option value="openings">Annual openings (high–low)</option>
+              <option value="pct">Projected growth (high–low)</option>
+              <option value="postings">Job postings (high–low)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll occ-scroll" tabindex="0" role="region" aria-label="Target occupations list, scrollable">
+          <table class="data-table" id="occ-table">
+            <caption class="sr-only">Target occupations. Activate an occupation title to view its details.</caption>
+            <thead><tr><th scope="col">Occupation</th><th scope="col">SOC</th><th scope="col" class="num">Median wage</th><th scope="col" class="num">Openings / yr</th><th scope="col" class="num">2025–35</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="card occ-detail" id="occ-detail" aria-labelledby="occ-detail-title" aria-live="polite"></article>
+    </div>
+
+    <div class="grid-2">
+      <figure class="card chart-card">
+        <figcaption>
+          <h2 id="occ-wage-title">Median wage vs. living-wage benchmarks</h2>
+          <p class="src">Wages: BLS OEWS / WSTC Target Occupations List. Benchmarks: MIT Living Wage Calculator, Tarrant County (Q&amp;A 4) · Benchmark values illustrative</p>
+        </figcaption>
+        <div class="chart" id="occ-wage-chart" role="img" aria-labelledby="occ-wage-title"></div>
+        <details class="data-alt"><summary>View data table for this chart</summary><div id="occ-wage-table"></div></details>
+      </figure>
+      <figure class="card chart-card">
+        <figcaption>
+          <h2 id="occ-skills-title">In-demand skills across the filtered occupations</h2>
+          <p class="src">Share of postings mentioning each skill · Aggregated, deduplicated posting counts (no individual listings) · Sample data</p>
+        </figcaption>
+        <div class="chart" id="occ-skills-chart" role="img" aria-labelledby="occ-skills-title"></div>
+        <details class="data-alt"><summary>View data table for this chart</summary><div id="occ-skills-table"></div></details>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ PATHWAYS ============ -->
+  <section role="tabpanel" id="panel-pathways" aria-labelledby="tab-pathways" tabindex="0" hidden>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Section 04 · Career Pathways Dashboard</p>
+        <h1>Career pathways: from entry level to advanced</h1>
+        <p class="lede">Pathways cover all occupations on the Target Occupations List, grouped with WSTC during implementation. Each shows wage progression, education, credentials, skills and local training.</p>
+      </div>
+      <div class="export" role="group" aria-label="Export Career Pathways data">
+        <button type="button" class="btn" data-export="csv" data-view="pathways">Export CSV</button>
+        <button type="button" class="btn" data-export="print" data-view="pathways">Print / Save PDF</button>
+      </div>
+    </div>
+    <form class="filters" aria-label="Career pathway selection">
+      <div class="field field-grow">
+        <label for="pw-select">Career pathway</label>
+        <select id="pw-select"></select>
+      </div>
+    </form>
+    <div class="pw-meta" id="pw-meta"></div>
+    <div class="pathway" id="pw-steps" aria-label="Pathway levels"></div>
+    <figure class="card chart-card">
+      <figcaption>
+        <h2 id="pw-wage-title">Wage progression across pathway levels</h2>
+        <p class="src">Median annual wage by occupation; dashed lines show living-wage benchmarks (illustrative) · Sample data</p>
+      </figcaption>
+      <div class="chart" id="pw-wage" role="img" aria-labelledby="pw-wage-title"></div>
+      <details class="data-alt"><summary>View data table for this chart</summary><div id="pw-wage-table"></div></details>
+    </figure>
+    <div class="card">
+      <h2>How occupations connect</h2>
+      <p id="pw-connect"></p>
+    </div>
+  </section>
+
+  <!-- ============ DATA ============ -->
+  <section role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0" hidden>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Section 05 · Data &amp; Methods</p>
+        <h1>Where the numbers come from</h1>
+        <p class="lede">Every figure on the dashboard shows its source, update date and any limitations. This inventory is maintained throughout the contract.</p>
+      </div>
+    </div>
+    <div class="card table-card">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Data source inventory, scrollable">
+        <table class="data-table" id="src-table">
+          <caption class="sr-only">Proposed data source inventory</caption>
+          <thead><tr><th scope="col">Data source</th><th scope="col">Publisher</th><th scope="col">Type</th><th scope="col">Geography</th><th scope="col">Refresh</th><th scope="col">Used in</th></tr></thead>
+          <tbody>
+            <tr><td>Local Area Unemployment Statistics (LAUS)</td><td>U.S. BLS / TWC</td><td>Public</td><td>County, MSA, state</td><td>Monthly</td><td>Economic Overview</td></tr>
+            <tr><td>Quarterly Census of Employment and Wages (QCEW)</td><td>U.S. BLS / TWC</td><td>Public</td><td>County</td><td>Quarterly</td><td>Overview, Industries</td></tr>
+            <tr><td>Occupational Employment and Wage Statistics (OEWS)</td><td>U.S. BLS / TWC</td><td>Public</td><td>MSA; county modeled where published</td><td>Annual</td><td>Industries, Occupations, Pathways</td></tr>
+            <tr><td>Long-term occupational projections 2022–2032 / WSTC 2025–2035 Target Occupations List</td><td>TWC; WSTC</td><td>Public</td><td>Tarrant County WDA</td><td>Annual (list); biennial (projections)</td><td>Occupations, Pathways</td></tr>
+            <tr><td>Current Employment Statistics (CES)</td><td>U.S. BLS</td><td>Public</td><td>MSA, state</td><td>Monthly</td><td>Economic Overview</td></tr>
+            <tr><td>Population estimates &amp; American Community Survey</td><td>U.S. Census Bureau</td><td>Public</td><td>County, place, ZIP (ZCTA)</td><td>Annual</td><td>Overview, optional city/ZIP views</td></tr>
+            <tr><td>O*NET database (skills, education, tasks, related occupations)</td><td>U.S. DOL</td><td>Public (CC BY 4.0)</td><td>National (by SOC)</td><td>Quarterly releases</td><td>Occupations, Pathways</td></tr>
+            <tr><td>National Labor Exchange (NLx) Research Hub</td><td>NLx / NASWA</td><td>Public, no-cost</td><td>State; county where available</td><td>Monthly / quarterly</td><td>Job postings, hiring trends</td></tr>
+            <tr><td>Eligible Training Provider List (ETPL)</td><td>TWC</td><td>Public</td><td>Statewide; filtered to local providers</td><td>Per TWC publication</td><td>Occupations, Pathways</td></tr>
+            <tr><td>Living Wage Calculator</td><td>MIT</td><td>Public; display terms to be confirmed</td><td>County</td><td>Annual</td><td>Occupations, Pathways</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card callout"><h2>Sample data in this demo</h2><p>Occupation titles, SOC codes, clusters, education, median wages and 2025–2035 change are transcribed from WSTC’s proposed Target Occupations List. Job postings, skills, entry-level wages, history, industry and monthly figures are illustrative and must not be cited.</p></div>
+      <div class="card callout"><h2>Accessibility</h2><p>Built to WCAG 2.2 Level AA: keyboard-operable tabs and controls, visible focus, landmarks, screen-reader labels, data-table alternatives for every chart, high-contrast and larger-text modes, and color pairs checked for contrast.</p></div>
+      <div class="card callout"><h2>No account needed</h2><p>Public visitors use the dashboard in any modern browser on desktop, tablet or mobile without signing in or paying. WSTC embeds it in WordPress with a single iframe snippet.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-title">Tarrant County Labor Market Intelligence · Demonstration</p>
+      <p>Prepared by DynamicDuo LLC · <a href="https://dynamicduo.io">dynamicduo.io</a> · ryan@dynamicduo.io · (937) 217-3970</p>
+    </div>
+    <p class="footer-note">Not an official WSTC publication. Illustrative sample data. Proposed production sources: BLS, TWC, U.S. Census Bureau, O*NET, NLx, MIT.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
