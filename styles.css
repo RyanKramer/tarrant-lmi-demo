@@ -208,3 +208,11 @@ table.data-table, .data-alt table{width:100%; border-collapse:collapse; font-siz
   .occ-scroll{max-height:none}
   [role=tabpanel][hidden]{display:none!important}
 }
+
+/* Mobile polish: compact demo banner, wrapped section tabs with no clipped labels */
+@media (max-width: 760px){
+  .demo-banner{padding:.4rem .9rem; font-size:.76rem; gap:.25rem .5rem; line-height:1.35}
+  .demo-banner > span:not(.demo-pill){display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; flex:1 1 100%}
+  .tabs{flex-wrap:wrap; overflow-x:visible; gap:0 2px}
+  .tabs [role=tab]{white-space:normal; text-align:left; flex:1 1 calc(50% - 2px); font-size:.86rem; padding:.6rem .5rem .55rem}
+}
